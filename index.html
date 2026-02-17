@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JEE Main Result Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            width: 300px;
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            background: #003366;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>JEE Main 2026</h2>
+
+    <input type="text" id="app" placeholder="Application Number">
+    <input type="password" id="pass" placeholder="Password">
+
+    <p id="captchaText"></p>
+    <input type="text" id="captchaInput" placeholder="Enter Captcha">
+
+    <button onclick="login()">Login</button>
+
+    <p class="error" id="error"></p>
+</div>
+
+<script>
+    let num1 = Math.floor(Math.random() * 10);
+    let num2 = Math.floor(Math.random() * 10);
+    let correctCaptcha = num1 + num2;
+
+    document.getElementById("captchaText").innerHTML =
+        "Captcha: " + num1 + " + " + num2;
+
+    function login() {
+        let app = document.getElementById("app").value;
+        let pass = document.getElementById("pass").value;
+        let captchaInput = document.getElementById("captchaInput").value;
+
+        if (app === "260310116416" &&
+            pass === "Navya@1234" &&
+            captchaInput == correctCaptcha) {
+
+            window.location.href = "result.html";
+        } else {
+            document.getElementById("error").innerText =
+                "Invalid details or captcha!";
+        }
+    }
+</script>
+
+</body>
+</html>
